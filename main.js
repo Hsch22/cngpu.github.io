@@ -73,6 +73,8 @@
       el.dataset.search = [c.vendor, c.vendorEn, c.model, c.arch, STATUS_TEXT[st]]
         .concat((c.projects || []).map(function (p) {
           return [p.name, p.summary, (p.scope || []).join(" "), (p.frameworks || []).join(" "), (p.maintainers || []).join(" ")].join(" ");
+        })).concat((c.upstream || []).map(function (u) {
+          return [u.name, u.summary, (u.scope || []).join(" ")].join(" ");
         })).join(" ").toLowerCase();
 
       el.innerHTML =
@@ -125,6 +127,20 @@
         "</div></div></article>";
     };
 
+    // 厂商官方 / 上游项目：只作参考，不参与点亮
+    var upstreamHtml = function (ups) {
+      if (!ups.length) return "";
+      return '<div class="ups"><h5>官方 / 上游项目 <span class="ups-note">厂商维护 · 仅作参考，不参与点亮</span></h5><div class="ups-grid">' +
+        ups.map(function (u) {
+          var owner = (String(u.repo).match(/^https:\/\/[^/]+\/([^/]+)/) || [])[1] || "";
+          return '<a class="up" href="' + esc(safeUrl(u.repo)) + '" target="_blank" rel="noopener">' +
+            '<span class="up-top"><span class="up-name">' + esc(u.name) + '</span><span class="up-owner">' + esc(owner) + " ↗</span></span>" +
+            '<span class="up-sum">' + esc(u.summary) + "</span>" +
+            ((u.scope || []).length ? '<span class="up-tags">' + u.scope.map(function (t) { return '<span class="t">' + esc(t) + "</span>"; }).join("") + "</span>" : "") +
+            "</a>";
+        }).join("") + "</div></div>";
+    };
+
     var open = function (c) {
       var st = c._status;
       var ps = (c.projects || []).slice().sort(function (a, b) { return (a.status === "verified" ? 0 : 1) - (b.status === "verified" ? 0 : 1); });
@@ -134,8 +150,9 @@
         '<h3 id="modal-title">' + esc(c.vendor) + " " + esc(c.model) + ' <span class="m-st ' + st + '">' + STATUS_TEXT[st] + "</span></h3>" +
         "</div>" +
         (ps.length
-          ? '<p class="m-sub">这张卡上的开源 infra 项目（' + ps.length + "）。每个项目负责的方向不同，可以组合使用。</p>" + ps.map(projectHtml).join("")
+          ? '<p class="m-sub">社区 infra 项目（' + ps.length + "）。每个项目负责的方向不同，可以组合使用。</p>" + ps.map(projectHtml).join("")
           : '<div class="m-empty"><p>🌑 这张卡还没有被点亮。</p><p>手上有这张卡？认领它，做出第一个开源、真机实测的 infra 项目，经审核后它就会在星图上亮起来。</p></div>') +
+        upstreamHtml(c.upstream || []) +
         '<div class="m-foot">' +
         '<a class="btn ghost sm" href="' + SUBMIT_URL + '" target="_blank" rel="noopener">为这张卡提交 infra 项目 ↗</a>' +
         (ps.length ? "" : '<a class="btn primary sm" href="' + CLAIM_URL + '" target="_blank" rel="noopener">认领这张卡 ↗</a>') +

@@ -8,7 +8,8 @@ import json
 import re
 import sys
 
-CARD_KEYS = {"id", "vendor", "vendorEn", "model", "arch", "projects"}
+CARD_KEYS = {"id", "vendor", "vendorEn", "model", "arch", "projects", "upstream"}
+UPSTREAM_KEYS = {"name", "repo", "summary", "scope"}
 PROJECT_REQUIRED = {"name", "repo", "maintainers", "status", "summary", "scope"}
 PROJECT_KEYS = PROJECT_REQUIRED | {"verifiedAt", "frameworks", "highlights", "links"}
 STATUSES = {"verified", "wip"}
@@ -73,6 +74,40 @@ def main(path):
             err(where, "id 重复")
         else:
             seen_ids.add(cid)
+
+        # upstream：厂商官方 / 上游项目，只作参考，不参与点亮
+        upstream = c.get("upstream")
+        if upstream is not None:
+            if not isinstance(upstream, list):
+                err(where, "upstream 必须是列表")
+                upstream = []
+            if len(upstream) > 16:
+                err(where, f"upstream 最多 16 项（现在 {len(upstream)}）")
+            seen_up = set()
+            for j, u in enumerate(upstream):
+                uw = f"{where} / upstream[{j}]"
+                if not isinstance(u, dict):
+                    err(uw, "必须是对象")
+                    continue
+                if nonempty_str(u.get("name")):
+                    uw = f"{where} / upstream {u['name']}"
+                for k in sorted(set(u) - UPSTREAM_KEYS):
+                    err(uw, f"未知字段 {k!r}（允许：{', '.join(sorted(UPSTREAM_KEYS))}）")
+                for k in ("name", "repo", "summary"):
+                    if not nonempty_str(u.get(k)):
+                        err(uw, f"缺少 {k}")
+                repo = u.get("repo")
+                if isinstance(repo, str):
+                    if not REPO_RE.match(repo):
+                        err(uw, "repo 必须是 https://github.com/<owner>/<repo>（也接受 gitee.com / gitcode.com）")
+                    elif repo.rstrip("/").lower() in seen_up:
+                        err(uw, "upstream 里 repo 重复")
+                    else:
+                        seen_up.add(repo.rstrip("/").lower())
+                summary = u.get("summary")
+                if nonempty_str(summary) and not 10 <= len(summary) <= 160:
+                    err(uw, f"summary 写 10–160 字（现在 {len(summary)} 字）")
+                str_list(u.get("scope"), uw, "scope", max_len=6)
 
         projects = c.get("projects")
         if not isinstance(projects, list):
@@ -147,13 +182,14 @@ def main(path):
                             err(pw, f"links[{k}] 必须是 {{\"label\": ..., \"url\": \"https://...\"}}")
 
     n_projects = sum(len(c.get("projects") or []) for c in cards if isinstance(c, dict))
+    n_upstream = sum(len(c.get("upstream") or []) for c in cards if isinstance(c, dict))
     if errors:
         for e in errors:
             print(f"::error::{e}")
         print(f"\n{len(errors)} 处问题，请按上面的提示修改 {path}。")
         return 1
     n_lit = sum(1 for c in cards if any(p.get("status") == "verified" for p in c.get("projects") or []))
-    print(f"OK：{len(cards)} 张卡，{n_projects} 个项目，{n_lit} 张已点亮。")
+    print(f"OK：{len(cards)} 张卡，{n_projects} 个社区项目，{n_upstream} 个官方 / 上游参考项目，{n_lit} 张已点亮。")
     return 0
 
 

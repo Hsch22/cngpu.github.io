@@ -331,6 +331,21 @@ body.no-scroll { overflow: hidden; }
 .maint img { border-radius: 50%; background: #222; }
 .plinks { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn.sm { padding: 8px 15px; font-size: 13px; }
+.ups { margin-top: 26px; }
+.ups h5 { font-size: 15px; margin: 0 0 12px; color: var(--text); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ups-note { font-size: 12px; font-weight: 400; color: var(--muted); }
+.ups-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.up {
+  display: flex; flex-direction: column; gap: 6px; padding: 13px 14px; border-radius: 14px;
+  border: 1px solid var(--line); background: rgba(255,255,255,0.02);
+  color: inherit; text-decoration: none; transition: border-color 0.2s, background 0.2s;
+}
+.up:hover { border-color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.045); }
+.up-top { display: flex; justify-content: space-between; align-items: baseline; gap: 2px 8px; flex-wrap: wrap; }
+.up-name { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 600; font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
+.up-owner { font-size: 11px; color: var(--dim); white-space: nowrap; }
+.up-sum { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.up-tags { display: flex; gap: 6px; flex-wrap: wrap; }
 
 /* ---------- reveal ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s, transform 0.8s; }

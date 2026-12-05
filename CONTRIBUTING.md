@@ -14,6 +14,16 @@
 | 🛠 适配中 | 没有 `verified`，但有 `wip` 项目 |
 | 🌑 待点亮 | 还没有项目 |
 
+### 官方 / 上游项目
+
+卡片里还可以有一个 `upstream` 列表，放厂商官方或上游维护的项目（比如摩尔线程的 `torch_musa`、`vllm-musa`），方便新人找到底座。它们只作参考：**不参与点亮，也不走社区审核标准**。格式：
+
+```json
+"upstream": [
+  { "name": "torch_musa", "repo": "https://github.com/MooreThreads/torch_musa", "summary": "一两句话说明它是什么。", "scope": ["PyTorch 后端"] }
+]
+```
+
 ## 提交一个项目
 
 1. Fork 本仓库，在 `data/cards.json` 里找到你的卡（没有就先[新增一张卡](#新增一张卡)），在它的 `projects` 里加一项：

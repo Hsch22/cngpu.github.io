@@ -1,5 +1,5 @@
 {
-  "$comment": "国产卡名录。新增项目 / 卡请提 PR，规则见 CONTRIBUTING.md。卡的亮灭由 projects 自动决定：有 verified 项目 = 已点亮；只有 wip 项目 = 适配中；没有项目 = 待点亮。",
+  "$comment": "国产卡名录。新增项目 / 卡请提 PR，规则见 CONTRIBUTING.md。卡的亮灭由 projects 自动决定：有 verified 项目 = 已点亮；只有 wip 项目 = 适配中；没有项目 = 待点亮。upstream 是厂商官方 / 上游项目，仅作参考，不参与点亮。",
   "cards": [
     {
       "id": "mtt-s5000",
@@ -10,7 +10,7 @@
       "projects": [
         {
           "name": "s5000-infra",
-          "repo": "https://github.com/spyzss/s5000-infra",
+          "repo": "https://github.com/cngpu/s5000-infra",
           "maintainers": ["spyzss"],
           "status": "verified",
           "verifiedAt": "2026-12-05",
@@ -29,6 +29,18 @@
             { "label": "技术长文", "url": "https://ravenembodied-blog.chengpy23.workers.dev/posts/dissecting-mtt-s5000" }
           ]
         }
+      ],
+      "upstream": [
+        { "name": "torch_musa", "repo": "https://github.com/MooreThreads/torch_musa", "summary": "PyTorch 的 MUSA 后端，摩尔线程 GPU 上几乎所有上层框架都建在它之上。", "scope": ["PyTorch 后端"] },
+        { "name": "torchada", "repo": "https://github.com/MooreThreads/torchada", "summary": "torch_musa 的 CUDA 兼容层：import 一次，torch.cuda.* 代码不用改就能跑在摩尔线程 GPU 上。", "scope": ["CUDA 兼容"] },
+        { "name": "vllm-musa", "repo": "https://github.com/MooreThreads/vllm-musa", "summary": "vLLM 的官方 MUSA 版本，附新模型镜像和部署配方。", "scope": ["推理服务"] },
+        { "name": "mate", "repo": "https://github.com/MooreThreads/mate", "summary": "MUSA AI Tensor Engine：面向 S5000 的 Attention / GEMM 算子库，兼容 flash_attn_3、flash_mla、deep-gemm、flashinfer 等接口。", "scope": ["Attention", "GEMM"] },
+        { "name": "mutlass", "repo": "https://github.com/MooreThreads/mutlass", "summary": "MUSA 版 CUTLASS：线性代数模板库，写自定义 GEMM 类算子的基础。", "scope": ["算子模板"] },
+        { "name": "tilelang_musa", "repo": "https://github.com/MooreThreads/tilelang_musa", "summary": "TileLang 的 MUSA 深度适配版，改了编译流水线以面向 MUSA 工具链，用来写高性能内核。", "scope": ["内核 DSL"] },
+        { "name": "MT-DeepEP", "repo": "https://github.com/MooreThreads/MT-DeepEP", "summary": "DeepEP 的 MUSA 版本：MoE 专家并行的高效通信库。", "scope": ["专家并行"] },
+        { "name": "mccl", "repo": "https://github.com/MooreThreads/mccl", "summary": "MUSA 多卡集合通信库（对应 NCCL）：all-reduce、all-gather、reduce-scatter 等。", "scope": ["集合通信"] },
+        { "name": "MT-TransformerEngine", "repo": "https://github.com/MooreThreads/MT-TransformerEngine", "summary": "基于 TransformerEngine 与 torch_musa 的训练加速库，提供 DeepSeek-V3 同款 FP8 block-scaling 训练方案。", "scope": ["FP8 训练"] },
+        { "name": "Megatron-MUSA-Titan", "repo": "https://github.com/MooreThreads/Megatron-MUSA-Titan", "summary": "基于 Megatron-LM 的万卡级 1T+ 参数预训练与 RL 训练 infra，RL 用 SGLang 做 rollout。", "scope": ["大规模训练", "RL"] }
       ]
     },
     { "id": "mtt-s4000", "vendor": "摩尔线程", "vendorEn": "Moore Threads", "model": "MTT S4000", "arch": "MUSA · 48 GB", "projects": [] },

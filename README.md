@@ -12,7 +12,7 @@
 
 | 状态 | 卡 | 项目 |
 |---|---|---|
-| 🔥 已点亮 | 摩尔线程 MTT S5000 | [s5000-infra](https://github.com/spyzss/s5000-infra)：推理加速、融合算子、KV Cache、RL、训练算子、诊断工具 |
+| 🔥 已点亮 | 摩尔线程 MTT S5000 | [s5000-infra](https://github.com/cngpu/s5000-infra)：推理加速、融合算子、KV Cache、RL、训练算子、诊断工具 |
 | 🌑 待点亮 | 摩尔线程 S4000 / S80、华为昇腾 910B / 910C、寒武纪 MLU590 / MLU370、海光 DCU、沐曦、壁仞、天数智芯、燧原、昆仑芯、平头哥…… | 等你来点亮 |
 
 完整名录在 [`data/cards.json`](data/cards.json)。同一张卡可以有多个项目，各自负责不同方向；在网站上点开一张卡就能看到它的全部项目。
@@ -20,7 +20,7 @@
 ## 点亮下一张卡
 
 1. **认领**：开一个[「认领适配」issue](https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)。
-2. **适配**：参考 [s5000-infra](https://github.com/spyzss/s5000-infra) 的结构：环境体检 → 补缺失算子 → 框架补丁 → 真机基准。
+2. **适配**：参考 [s5000-infra](https://github.com/cngpu/s5000-infra) 的结构：环境体检 → 补缺失算子 → 框架补丁 → 真机基准。
 3. **提交 PR**：在 `data/cards.json` 里为这张卡加上你的项目（简介、负责方向、框架、维护者），CI 自动校验格式。
 4. **审核点亮**：维护者审核通过后合入，星图上这张卡就会亮起来。
 
