@@ -1,0 +1,54 @@
+{
+  "$comment": "国产卡名录。新增项目 / 卡请提 PR，规则见 CONTRIBUTING.md。卡的亮灭由 projects 自动决定：有 verified 项目 = 已点亮；只有 wip 项目 = 适配中；没有项目 = 待点亮。",
+  "cards": [
+    {
+      "id": "mtt-s5000",
+      "vendor": "摩尔线程",
+      "vendorEn": "Moore Threads",
+      "model": "MTT S5000",
+      "arch": "MUSA · mp_31 · 80 GB",
+      "projects": [
+        {
+          "name": "s5000-infra",
+          "repo": "https://github.com/spyzss/s5000-infra",
+          "maintainers": ["spyzss"],
+          "status": "verified",
+          "verifiedAt": "2026-12-05",
+          "summary": "MTT S5000 的大模型推理 / RL / 训练全栈 infra：补齐缺失的 mp_31 FP8 融合算子，让 vLLM、SGLang 开箱即用，并提供上手体检与性能诊断工具。",
+          "scope": ["推理加速", "融合算子", "KV Cache", "专家并行", "RL", "训练算子", "诊断工具"],
+          "frameworks": ["vLLM", "SGLang", "Mooncake", "MT-DeepEP", "VeOmni"],
+          "highlights": [
+            "8 卡 Qwen3-30B-A3B-FP8 稳定 7,232 tok/s，规避驱动 ~1,900 张计算图上限导致的吞吐暴跌",
+            "MoE 激活 + FP8 量化融合 28×，残差 RMSNorm + FP8 量化 ~4×",
+            "KV Cache 卸载 35–56 GB/s，vLLM 16K 前缀召回 4.19×",
+            "SGLang HiCache 修复 + Mooncake MUSA 5.2 IPC 适配",
+            "MUSA VMM sleep mode：释放 ~98 GiB，亚秒级唤醒，零计算图重录",
+            "s5000-opt doctor / profile 一键体检与慢算子定位"
+          ],
+          "links": [
+            { "label": "技术长文", "url": "https://ravenembodied-blog.chengpy23.workers.dev/posts/dissecting-mtt-s5000" }
+          ]
+        }
+      ]
+    },
+    { "id": "mtt-s4000", "vendor": "摩尔线程", "vendorEn": "Moore Threads", "model": "MTT S4000", "arch": "MUSA · 48 GB", "projects": [] },
+    { "id": "mtt-s80", "vendor": "摩尔线程", "vendorEn": "Moore Threads", "model": "MTT S80", "arch": "MUSA · 消费级", "projects": [] },
+    { "id": "ascend-910b", "vendor": "华为昇腾", "vendorEn": "Huawei Ascend", "model": "Ascend 910B", "arch": "CANN · 达芬奇", "projects": [] },
+    { "id": "ascend-910c", "vendor": "华为昇腾", "vendorEn": "Huawei Ascend", "model": "Ascend 910C", "arch": "CANN · 达芬奇", "projects": [] },
+    { "id": "atlas-300i-duo", "vendor": "华为昇腾", "vendorEn": "Huawei Ascend", "model": "Atlas 300I Duo", "arch": "CANN · 推理卡", "projects": [] },
+    { "id": "mlu590", "vendor": "寒武纪", "vendorEn": "Cambricon", "model": "MLU590", "arch": "Neuware · MLUarch", "projects": [] },
+    { "id": "mlu370", "vendor": "寒武纪", "vendorEn": "Cambricon", "model": "MLU370", "arch": "Neuware · MLUarch03", "projects": [] },
+    { "id": "dcu-k100", "vendor": "海光", "vendorEn": "Hygon", "model": "DCU K100", "arch": "DTK · 类 ROCm", "projects": [] },
+    { "id": "dcu-z100", "vendor": "海光", "vendorEn": "Hygon", "model": "DCU Z100", "arch": "DTK · 类 ROCm", "projects": [] },
+    { "id": "metax-c500", "vendor": "沐曦", "vendorEn": "MetaX", "model": "曦云 C500", "arch": "MXMACA", "projects": [] },
+    { "id": "metax-n260", "vendor": "沐曦", "vendorEn": "MetaX", "model": "曦思 N260", "arch": "MXMACA · 推理卡", "projects": [] },
+    { "id": "biren-br100", "vendor": "壁仞", "vendorEn": "Biren", "model": "BR100", "arch": "BIRENSUPA", "projects": [] },
+    { "id": "iluvatar-bi150", "vendor": "天数智芯", "vendorEn": "Iluvatar CoreX", "model": "天垓 150", "arch": "CoreX SDK", "projects": [] },
+    { "id": "iluvatar-mr100", "vendor": "天数智芯", "vendorEn": "Iluvatar CoreX", "model": "智铠 100", "arch": "CoreX SDK · 推理卡", "projects": [] },
+    { "id": "enflame-t20", "vendor": "燧原", "vendorEn": "Enflame", "model": "云燧 T20", "arch": "TopsRider · GCU", "projects": [] },
+    { "id": "enflame-i20", "vendor": "燧原", "vendorEn": "Enflame", "model": "云燧 i20", "arch": "TopsRider · 推理卡", "projects": [] },
+    { "id": "kunlunxin-p800", "vendor": "昆仑芯", "vendorEn": "Kunlunxin", "model": "P800", "arch": "XPU-P", "projects": [] },
+    { "id": "kunlunxin-r200", "vendor": "昆仑芯", "vendorEn": "Kunlunxin", "model": "R200", "arch": "XPU-R", "projects": [] },
+    { "id": "thead-hanguang800", "vendor": "平头哥", "vendorEn": "T-Head", "model": "含光 800", "arch": "NPU · 推理", "projects": [] }
+  ]
+}

@@ -78,7 +78,7 @@
       <div class="section-head">
         <p class="eyebrow">The Constellation</p>
         <h2>国产卡星图</h2>
-        <p class="sub">亮着的，是已经有开源、真机实测 infra 的卡，点进去就能用。暗着的，还在等人点亮。</p>
+        <p class="sub">亮着的卡至少有一个经过审核、开源并在真机上实测过的 infra 项目，点开能看到每个项目负责什么。暗着的，还在等人点亮。</p>
       </div>
 
       <div class="toolbar">
@@ -91,7 +91,7 @@
         </div>
       </div>
 
-      <div class="field" id="field" role="list"></div>
+      <div class="field" id="field" role="group" aria-label="国产卡星图"></div>
       <p class="empty" id="empty" hidden>没找到这张卡，<a href="#join">欢迎提议把它加进来</a>。</p>
       <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
     </section>
@@ -151,11 +151,13 @@
       </div>
       <ol class="steps">
         <li><b>认领</b><span>在 GitHub 开一个「认领适配」issue，说明你手上的卡和打算做的方向。</span></li>
-        <li><b>适配</b><span>参考 s5000-infra 的结构：环境体检 → 补缺失算子 → 框架补丁 → 真机基准。</span></li>
-        <li><b>点亮</b><span>仓库开源、数据可复现后，在 <code>cards.js</code> 里把卡改成「已点亮」并提 PR，星图上就会亮起来。</span></li>
+        <li><b>适配</b><span>参考 s5000-infra 的结构：环境体检 → 补缺失算子 → 框架补丁 → 真机基准。同一张卡可以有多个项目，各自负责不同方向。</span></li>
+        <li><b>提交 PR</b><span>在 <code>data/cards.json</code> 里为这张卡加上你的项目：简介、负责的方向、支持的框架、维护者。自动检查会先校验格式。</span></li>
+        <li><b>审核点亮</b><span>维护者核对仓库是否开源、实测数据能否复现，审核通过合入后，这张卡就在星图上亮起来，你的项目也会出现在卡片详情里。</span></li>
       </ol>
       <div class="cta center">
-        <a class="btn primary" href="https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml" target="_blank" rel="noopener">认领一张卡 ↗</a>
+        <a class="btn primary" href="https://github.com/cngpu/cngpu.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">提交我的 infra 项目 ↗</a>
+        <a class="btn ghost" href="https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml" target="_blank" rel="noopener">认领一张卡 ↗</a>
         <a class="btn ghost" href="https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml" target="_blank" rel="noopener">提议新增一张卡 ↗</a>
       </div>
     </section>
@@ -166,7 +168,13 @@
     <p class="fine">各厂商名称与型号仅用于标识，商标归各自所有者所有。本社区为独立开源项目，与任何厂商无隶属关系。</p>
   </footer>
 
-  <script src="cards.js"></script>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="m-panel">
+      <button class="m-close" type="button" aria-label="关闭">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
   <script src="main.js"></script>
 </body>
 </html>
