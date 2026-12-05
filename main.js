@@ -4,7 +4,7 @@
   var cards = (window.CNGPU_CARDS || []).slice();
   var order = { ready: 0, wip: 1, dark: 2 };
   var STATUS_TEXT = { ready: "已点亮", wip: "适配中", dark: "待点亮" };
-  var CLAIM_URL = "https://github.com/spyzss/cngpu-infra/issues/new?template=claim-card.yml";
+  var CLAIM_URL = "https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml";
 
   // 已点亮的放中间，其余交错分布在两侧
   cards.sort(function (a, b) { return order[a.status] - order[b.status]; });

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://spyzss.github.io/cngpu-infra/sitemap.xml
+Sitemap: https://cngpu.github.io/sitemap.xml

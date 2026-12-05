@@ -3,7 +3,7 @@
 > 让每一张国产卡，都有好用的开源 Infra。
 > Chinese GPUs have the compute. What's missing is software that just works — we fix that, one card at a time.
 
-🌐 **网站 / Website：https://spyzss.github.io/cngpu-infra/**
+🌐 **网站 / Website：https://cngpu.github.io/**
 
 国产卡不缺算力，缺的是开箱就能用的软件生态。这个社区一张卡一张卡地补算子、修框架、写工具、做真机实测，
 把踩过的坑变成任何人都能 `pip install` 的开源代码。
@@ -19,11 +19,11 @@
 
 ## 点亮下一张卡
 
-1. **认领**：开一个 [「认领适配」issue](https://github.com/spyzss/cngpu-infra/issues/new?template=claim-card.yml)。
+1. **认领**：开一个 [「认领适配」issue](https://github.com/cngpu/cngpu.github.io/issues/new?template=claim-card.yml)。
 2. **适配**：参考 [s5000-infra](https://github.com/spyzss/s5000-infra) 的结构：环境体检 → 补缺失算子 → 框架补丁 → 真机基准。
 3. **点亮**：仓库开源、数据可复现后，在 [`cards.js`](cards.js) 里把 `status` 改成 `"ready"`、填上 `url`，提 PR。
 
-星图上没有你的卡？[提议新增](https://github.com/spyzss/cngpu-infra/issues/new?template=add-card.yml)。
+星图上没有你的卡？[提议新增](https://github.com/cngpu/cngpu.github.io/issues/new?template=add-card.yml)。
 
 ## 本地预览
 
