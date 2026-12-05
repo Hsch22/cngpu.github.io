@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>国产卡开源 Infra 社区 | CNGPU Infra — 国产 GPU 适配、算子与推理加速</title>
+  <meta name="description" content="CNGPU Infra 是一个面向国产 GPU / AI 加速卡的开源 Infra 社区：一张一张地把摩尔线程、昇腾、寒武纪、海光、沐曦、壁仞、天数智芯、燧原、昆仑芯等国产卡的推理、训练与算子生态补齐。首张已点亮：摩尔线程 MTT S5000。" />
+  <meta name="keywords" content="国产GPU,国产卡,国产AI芯片,开源infra,摩尔线程,MTT S5000,MUSA,昇腾,寒武纪,海光DCU,沐曦,壁仞,天数智芯,燧原,昆仑芯,vLLM,SGLang,大模型推理,算子适配,Domestic GPU,Chinese GPU" />
+  <meta name="author" content="spyzss" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://spyzss.github.io/cngpu-infra/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#07080d" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CNGPU Infra" />
+  <meta property="og:title" content="国产卡开源 Infra 社区 | CNGPU Infra" />
+  <meta property="og:description" content="让每一张国产卡，都有好用的开源 Infra。首张已点亮：摩尔线程 MTT S5000。" />
+  <meta property="og:url" content="https://spyzss.github.io/cngpu-infra/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="国产卡开源 Infra 社区 | CNGPU Infra" />
+  <meta name="twitter:description" content="让每一张国产卡，都有好用的开源 Infra。" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "CNGPU Infra · 国产卡开源 Infra 社区",
+    "alternateName": "Domestic GPU Open Infra Community",
+    "url": "https://spyzss.github.io/cngpu-infra/",
+    "description": "面向国产 GPU / AI 加速卡的开源 Infra 社区，持续补齐推理、训练与算子生态。",
+    "inLanguage": ["zh-CN", "en"],
+    "publisher": { "@type": "Person", "name": "spyzss", "url": "https://github.com/spyzss" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="CNGPU Infra 首页">
+      <img src="favicon.svg" alt="" width="26" height="26" />
+      <span>CNGPU<b>Infra</b></span>
+    </a>
+    <nav>
+      <a href="#cards">国产卡星图</a>
+      <a href="#vision">理念</a>
+      <a href="#join">参与共建</a>
+      <a class="nav-gh" href="https://github.com/spyzss/cngpu-infra" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow">Domestic GPU · Open Infra Community</p>
+      <h1>让每一张<span class="hl">国产卡</span>，<br />都有好用的开源 Infra。</h1>
+      <p class="lead">
+        国产卡不缺算力，缺的是<strong>开箱就能用</strong>的软件生态。
+        我们一张卡一张卡地补算子、修框架、写工具、做真机实测，
+        把踩过的坑变成任何人都能 <code>pip install</code> 的开源代码。
+      </p>
+      <p class="lead en">Chinese GPUs have the compute. What's missing is software that just works — we fix that, one card at a time.</p>
+      <div class="cta">
+        <a class="btn primary" href="#cards">看看哪些卡已点亮 ↓</a>
+        <a class="btn ghost" href="#join">认领一张卡</a>
+      </div>
+      <div class="stats" id="stats" aria-live="polite"></div>
+      <a class="scroll-hint" href="#cards" aria-label="向下滚动"><span></span></a>
+    </section>
+
+    <!-- BUBBLES -->
+    <section class="cards" id="cards">
+      <div class="section-head">
+        <p class="eyebrow">The Constellation</p>
+        <h2>国产卡星图</h2>
+        <p class="sub">亮着的，是已经有开源、真机实测 infra 的卡，点进去就能用。暗着的，还在等人点亮。</p>
+      </div>
+
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="搜索厂商 / 型号，例如：昇腾、MUSA、S5000" aria-label="搜索国产卡" />
+        <div class="legend" role="group" aria-label="筛选">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="ready"><i class="dot ready"></i>已点亮</button>
+          <button class="chip" data-filter="wip"><i class="dot wip"></i>适配中</button>
+          <button class="chip" data-filter="dark"><i class="dot dark"></i>待点亮</button>
+        </div>
+      </div>
+
+      <div class="field" id="field" role="list"></div>
+      <p class="empty" id="empty" hidden>没找到这张卡，<a href="#join">欢迎提议把它加进来</a>。</p>
+      <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="featured">
+      <div class="feat-card">
+        <div class="feat-left">
+          <p class="eyebrow ready-text">● 已点亮 · Lit</p>
+          <h3>摩尔线程 MTT S5000</h3>
+          <p>第一张被点亮的卡。8 卡 S5000 上从驱动坑、缺失算子，一路做到 vLLM / SGLang / Mooncake 适配和 RL 训练支持。</p>
+          <div class="feat-links">
+            <a class="btn primary" href="https://github.com/spyzss/s5000-infra" target="_blank" rel="noopener">s5000-infra 仓库 ↗</a>
+            <a class="btn ghost" href="https://ravenembodied-blog.chengpy23.workers.dev/posts/dissecting-mtt-s5000" target="_blank" rel="noopener">技术长文 ↗</a>
+          </div>
+        </div>
+        <ul class="feat-nums">
+          <li><b>7,232</b><span>tok/s · Qwen3-30B-A3B-FP8 · 8 卡</span></li>
+          <li><b>28×</b><span>MoE 激活 + FP8 量化融合算子</span></li>
+          <li><b>35–56</b><span>GB/s · KV Cache 卸载带宽</span></li>
+          <li><b>~98 GiB</b><span>RL sleep mode 释放，亚秒级唤醒</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VISION -->
+    <section class="vision" id="vision">
+      <div class="section-head">
+        <p class="eyebrow">Principles</p>
+        <h2>我们怎么做</h2>
+      </div>
+      <div class="pillars">
+        <article>
+          <span class="num">01</span>
+          <h3>开箱即用</h3>
+          <p>不发 PPT，发代码。目标是新人拿到卡的第一天就能用 vLLM / SGLang 跑起来，一条 <code>doctor</code> 命令查清环境。</p>
+        </article>
+        <article>
+          <span class="num">02</span>
+          <h3>真机实测</h3>
+          <p>每个数字都来自真卡。多卡、非默认设备、极值输入、对抗式复核，数据、脚本和补丁全部公开，可复现。</p>
+        </article>
+        <article>
+          <span class="num">03</span>
+          <h3>开放共建</h3>
+          <p>一个人点亮一张卡，一群人点亮整个生态。不分厂商，不站队，谁手上有卡，谁就能来点亮它。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- JOIN -->
+    <section class="join" id="join">
+      <div class="section-head">
+        <p class="eyebrow">Light the next one</p>
+        <h2>点亮下一张卡</h2>
+        <p class="sub">手上有国产卡？无论是补一个算子、修一个框架报错，还是写一篇踩坑记录，都算数。</p>
+      </div>
+      <ol class="steps">
+        <li><b>认领</b><span>在 GitHub 开一个「认领适配」issue，说明你手上的卡和打算做的方向。</span></li>
+        <li><b>适配</b><span>参考 s5000-infra 的结构：环境体检 → 补缺失算子 → 框架补丁 → 真机基准。</span></li>
+        <li><b>点亮</b><span>仓库开源、数据可复现后，在 <code>cards.js</code> 里把卡改成「已点亮」并提 PR，星图上就会亮起来。</span></li>
+      </ol>
+      <div class="cta center">
+        <a class="btn primary" href="https://github.com/spyzss/cngpu-infra/issues/new?template=claim-card.yml" target="_blank" rel="noopener">认领一张卡 ↗</a>
+        <a class="btn ghost" href="https://github.com/spyzss/cngpu-infra/issues/new?template=add-card.yml" target="_blank" rel="noopener">提议新增一张卡 ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>CNGPU Infra · 国产卡开源 Infra 社区 · 由 <a href="https://github.com/spyzss" target="_blank" rel="noopener">@spyzss</a> 发起</p>
+    <p class="fine">各厂商名称与型号仅用于标识，商标归各自所有者所有。本社区为独立开源项目，与任何厂商无隶属关系。</p>
+  </footer>
+
+  <script src="cards.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

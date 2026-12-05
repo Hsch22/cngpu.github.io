@@ -1,0 +1,19 @@
+name: 认领适配一张卡 / Claim a card
+description: 你手上有某张国产卡，打算为它做开源 infra
+title: "[认领] 厂商 型号"
+labels: ["claim"]
+body:
+  - type: input
+    id: card
+    attributes: { label: 卡型号 / Card, placeholder: "例如：华为昇腾 Ascend 910B" }
+    validations: { required: true }
+  - type: textarea
+    id: env
+    attributes: { label: 硬件与软件环境 / Environment, description: "卡数、驱动 / SDK 版本、框架版本等" }
+  - type: textarea
+    id: plan
+    attributes: { label: 打算做什么 / Plan, description: "例如：vLLM 适配、补某个缺失算子、KV 卸载、doctor 工具……" }
+    validations: { required: true }
+  - type: input
+    id: repo
+    attributes: { label: 仓库链接（可选）/ Repo (optional) }

@@ -1,0 +1,15 @@
+name: 提议新增一张卡 / Suggest a card
+description: 星图上还没有某张国产卡
+title: "[新增] 厂商 型号"
+labels: ["new-card"]
+body:
+  - type: input
+    id: card
+    attributes: { label: 厂商与型号 / Vendor & model }
+    validations: { required: true }
+  - type: input
+    id: stack
+    attributes: { label: 软件栈 / Software stack, placeholder: "例如：CANN、MUSA、MXMACA、DTK……" }
+  - type: textarea
+    id: notes
+    attributes: { label: 补充说明 / Notes }
