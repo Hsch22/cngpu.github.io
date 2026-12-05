@@ -37,11 +37,13 @@
     cards.forEach(function (c) { byId[c.id] = c; });
 
     // ---------- stats ----------
-    var vendors = {}, nProjects = 0;
+    // 同一个仓库可能挂在多张卡上，按仓库去重计数
+    var vendors = {}, repos = {};
     cards.forEach(function (c) {
       vendors[c.vendor] = 1;
-      nProjects += (c.projects || []).filter(function (p) { return p.status === "verified"; }).length;
+      (c.projects || []).forEach(function (p) { if (p.status === "verified") repos[String(p.repo).replace(/\/$/, "").toLowerCase()] = 1; });
     });
+    var nProjects = Object.keys(repos).length;
     var count = function (s) { return cards.filter(function (c) { return c._status === s; }).length; };
     document.getElementById("stats").innerHTML =
       '<div class="s-ready"><b>' + count("ready") + "</b><span>张已点亮</span></div>" +
