@@ -16,11 +16,13 @@
     {
       "name": "Yijie Xu",
       "role": "组织者 · 发起人",
-      "bio": "CNGPU Infra 社区发起人与组织者，推动国产 GPU 开源生态共建与社区交流。",
+      "bio": "CNGPU Infra 社区发起人与组织者，共同维护 s5000-infra，推动国产 GPU 开源生态共建与社区交流。",
       "url": "https://www.xiaohongshu.com/user/profile/5dfb55660000000001000f3c?xsec_token=YB3MhDIs76iaPwwIAxPkDCwf-1E1kI_oBJzDltK09wqS8=&xsec_source=app_share&xhsshare=CopyLink&shareRedId=N0pIQjg6Oj82NzUyOTgwNjY0OTc0SzlM&apptime=1767430775&share_id=b650ac12524848eb86f79f513e77152f",
       "linkLabel": "小红书主页",
       "initials": "YX",
       "tags": [
+        "MTT S5000",
+        "s5000-infra",
         "社区组织",
         "生态共建"
       ]
@@ -127,7 +129,7 @@
     },
     {
       "name": "Yijie Xu",
-      "role": "社区组织 · 生态共建",
+      "role": "MTT S5000 · s5000-infra · 社区组织",
       "url": "https://www.xiaohongshu.com/user/profile/5dfb55660000000001000f3c?xsec_token=YB3MhDIs76iaPwwIAxPkDCwf-1E1kI_oBJzDltK09wqS8=&xsec_source=app_share&xhsshare=CopyLink&shareRedId=N0pIQjg6Oj82NzUyOTgwNjY0OTc0SzlM&apptime=1767430775&share_id=b650ac12524848eb86f79f513e77152f",
       "linkLabel": "小红书",
       "initials": "YX"
