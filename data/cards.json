@@ -544,6 +544,204 @@
     { "id": "enflame-i20", "vendor": "燧原", "vendorEn": "Enflame", "model": "云燧 i20", "arch": "TopsRider · 推理卡", "projects": []},
     { "id": "kunlunxin-p800", "vendor": "昆仑芯", "vendorEn": "Kunlunxin", "model": "P800", "arch": "XPU-P", "projects": []},
     { "id": "kunlunxin-r200", "vendor": "昆仑芯", "vendorEn": "Kunlunxin", "model": "R200", "arch": "XPU-R", "projects": []},
+    {
+      "id": "thead-zhenwu-810e",
+      "vendor": "平头哥",
+      "vendorEn": "T-Head",
+      "model": "真武 810E",
+      "arch": "SAIL · ppu_10 · 98 GB",
+      "projects": [
+        {
+          "name": "vllm-sail",
+          "repo": "https://github.com/vllm-project/vllm-sail",
+          "maintainers": [
+            "vllm-project"
+          ],
+          "status": "verified",
+          "verifiedAt": "2026-12-06",
+          "summary": "vLLM 社区维护的真武 PPU 硬件插件，已收进 vLLM 官方组织，装上即可用 vLLM 标准接口部署。",
+          "scope": [
+            "推理服务",
+            "量化"
+          ],
+          "frameworks": [
+            "vLLM"
+          ],
+          "highlights": [
+            "支持真武 810E（ppu_10）与 M890（ppu_15）",
+            "稀疏 FlashMLA，含 FP8 稠密 decode 与可选的 fused norm-rope",
+            "加载时在线量化：fp8-to-int8、bf16-to-int8、fp8-to-bf16",
+            "覆盖 BF16/FP16、INT8、FP8、MXFP8 模拟、MXFP4 与部分 INT4 路径"
+          ]
+        }
+      ],
+      "upstream": [
+        {
+          "name": "pytorch-for-sail",
+          "repo": "https://github.com/t-head/pytorch-for-sail",
+          "summary": "真武 PPU 版 PyTorch。设备接口仍放在 torch.cuda 命名空间下，用 Sailify 转换设备代码再由 hgcc 编译。",
+          "scope": [
+            "PyTorch 后端"
+          ]
+        },
+        {
+          "name": "sglang-for-sail",
+          "repo": "https://github.com/t-head/sglang-for-sail",
+          "summary": "SGLang 的真武 PPU 分支，带 PPU 专用算子和调好参数的 MoE 路径。",
+          "scope": [
+            "推理服务"
+          ]
+        },
+        {
+          "name": "triton-for-sail",
+          "repo": "https://github.com/t-head/triton-for-sail",
+          "summary": "Triton 语言与编译器的 PPU 后端，tl.dot 编译到 PPU 的 MMA 指令，支持 FP16 / FP8。",
+          "scope": [
+            "内核 DSL"
+          ]
+        },
+        {
+          "name": "tilelang-for-sail",
+          "repo": "https://github.com/t-head/tilelang-for-sail",
+          "summary": "TileLang 的 PPU 版本，用 Python 写高性能 PPU 内核。",
+          "scope": [
+            "内核 DSL"
+          ]
+        },
+        {
+          "name": "sailify",
+          "repo": "https://github.com/t-head/sailify",
+          "summary": "把 CUDA 源码自动翻译成 PPU 的 HGGC 代码，一条命令转换整个项目，是 SAIL 做 CUDA 兼容的关键工具。",
+          "scope": [
+            "CUDA 兼容"
+          ]
+        },
+        {
+          "name": "actlize",
+          "repo": "https://github.com/t-head/actlize",
+          "summary": "NVIDIA CUTLASS 3.6.0 的 PPU 重制版，覆盖 810E 与 M890 两种架构，支持 FP16 / BF16 / TF32 / INT8 张量运算。",
+          "scope": [
+            "算子模板",
+            "GEMM"
+          ]
+        },
+        {
+          "name": "DeepGEMM-for-sail",
+          "repo": "https://github.com/t-head/DeepGEMM-for-sail",
+          "summary": "DeepSeek DeepGEMM 的 PPU 移植版，矩阵乘算子库。",
+          "scope": [
+            "GEMM"
+          ]
+        },
+        {
+          "name": "FlashMLA-for-sail",
+          "repo": "https://github.com/t-head/FlashMLA-for-sail",
+          "summary": "DeepSeek FlashMLA 的 PPU 移植版，多头潜在注意力算子。",
+          "scope": [
+            "Attention"
+          ]
+        },
+        {
+          "name": "flash-attention-for-sail",
+          "repo": "https://github.com/t-head/flash-attention-for-sail",
+          "summary": "FlashAttention 的 PPU 移植版。",
+          "scope": [
+            "Attention"
+          ]
+        },
+        {
+          "name": "pccl",
+          "repo": "https://github.com/t-head/pccl",
+          "summary": "PPU 集合通信库（对应 NCCL），支持 PCIe、ICNLink、ICNSwitch 互联和 RDMA / TCP 网络。",
+          "scope": [
+            "集合通信"
+          ]
+        },
+        {
+          "name": "MoonEP-for-sail",
+          "repo": "https://github.com/t-head/MoonEP-for-sail",
+          "summary": "MoonEP 的 PPU 版：用动态冗余专家把 MoE 各 rank 的 token 负载做到完全均衡，集成 PCCL。",
+          "scope": [
+            "专家并行"
+          ]
+        },
+        {
+          "name": "QLean-for-SAIL",
+          "repo": "https://github.com/t-head/QLean-for-SAIL",
+          "summary": "模型权重量化与格式转换工具，BF16 / FP8 / MXFP4 / INT4 可互转，目标格式含 INT8 W8A8、FP8 和 MXFP4。",
+          "scope": [
+            "量化"
+          ]
+        },
+        {
+          "name": "sailbandwidth",
+          "repo": "https://github.com/t-head/sailbandwidth",
+          "summary": "真武 PPU 的带宽测量工具。",
+          "scope": [
+            "诊断工具"
+          ]
+        },
+        {
+          "name": "hggc-samples",
+          "repo": "https://github.com/t-head/hggc-samples",
+          "summary": "PPU 的 HGGC 编程示例，上手写自定义算子从这里开始。",
+          "scope": [
+            "上手示例"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thead-zhenwu-m890",
+      "vendor": "平头哥",
+      "vendorEn": "T-Head",
+      "model": "真武 M890",
+      "arch": "SAIL · ppu_15",
+      "projects": [
+        {
+          "name": "vllm-sail",
+          "repo": "https://github.com/vllm-project/vllm-sail",
+          "maintainers": [
+            "vllm-project"
+          ],
+          "status": "verified",
+          "verifiedAt": "2026-12-06",
+          "summary": "vLLM 社区维护的真武 PPU 硬件插件，已收进 vLLM 官方组织，装上即可用 vLLM 标准接口部署。",
+          "scope": [
+            "推理服务",
+            "量化"
+          ],
+          "frameworks": [
+            "vLLM"
+          ],
+          "highlights": [
+            "支持真武 810E（ppu_10）与 M890（ppu_15）",
+            "稀疏 FlashMLA，含 FP8 稠密 decode 与可选的 fused norm-rope",
+            "加载时在线量化：fp8-to-int8、bf16-to-int8、fp8-to-bf16",
+            "覆盖 BF16/FP16、INT8、FP8、MXFP8 模拟、MXFP4 与部分 INT4 路径"
+          ]
+        }
+      ],
+      "upstream": [
+        {
+          "name": "actlize",
+          "repo": "https://github.com/t-head/actlize",
+          "summary": "CUTLASS 3.6.0 的 PPU 重制版，M890（ppu_15）与 810E 共用这套 GEMM 模板。",
+          "scope": [
+            "算子模板",
+            "GEMM"
+          ]
+        },
+        {
+          "name": "pytorch-for-sail",
+          "repo": "https://github.com/t-head/pytorch-for-sail",
+          "summary": "真武 PPU 版 PyTorch，与 810E 共用同一套 SAIL 软件栈。",
+          "scope": [
+            "PyTorch 后端"
+          ]
+        }
+      ]
+    },
     { "id": "thead-hanguang800", "vendor": "平头哥", "vendorEn": "T-Head", "model": "含光 800", "arch": "NPU · 推理", "projects": []}
   ]
 }

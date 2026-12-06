@@ -15,6 +15,7 @@
 | 🔥 已点亮 | 摩尔线程 MTT S5000 | [s5000-infra](https://github.com/cngpu/s5000-infra)：推理加速、融合算子、KV Cache、RL、训练算子、诊断工具 |
 | 🔥 已点亮 | 华为昇腾 Ascend 950 | DeepSeek 开源的 [DeepInfer](https://github.com/deepseek-ai/DeepInfer)、[FlashMLA](https://github.com/deepseek-ai/FlashMLA)、[DeepGEMM-Ascend](https://github.com/deepseek-ai/DeepGEMM-Ascend)、[TileKernels](https://github.com/deepseek-ai/TileKernels)、[DeepSelect](https://github.com/deepseek-ai/DeepSelect)，以及 vllm-ascend、triton-ascend、LMCache-Ascend |
 | 🔥 已点亮 | 华为昇腾 910B / 910C、Atlas 300I Duo | [vllm-ascend](https://github.com/vllm-project/vllm-ascend)、[triton-ascend](https://github.com/triton-lang/triton-ascend)、[tilelang-ascend](https://github.com/tile-ai/tilelang-ascend)、[LMCache-Ascend](https://github.com/LMCache/LMCache-Ascend) |
+| 🔥 已点亮 | 平头哥 真武 810E / M890 | [vllm-sail](https://github.com/vllm-project/vllm-sail)；平头哥官方开源的 [T-Head SAIL](https://github.com/t-head) 软件栈（PyTorch、SGLang、Triton、TileLang、Sailify、ACTLIZE、PCCL、QLean 等）列在卡片的上游区 |
 | 🌑 待点亮 | 摩尔线程 S4000 / S80、寒武纪 MLU590 / MLU370、海光 DCU、沐曦、壁仞、天数智芯、燧原、昆仑芯、平头哥…… | 等你来点亮 |
 
 完整名录在 [`data/cards.json`](data/cards.json)。同一张卡可以有多个项目，各自负责不同方向；在网站上点开一张卡就能看到它的全部项目。
