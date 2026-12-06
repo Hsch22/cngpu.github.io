@@ -34,9 +34,9 @@
             "VeOmni"
           ],
           "highlights": [
-            "8 卡 Qwen3-30B-A3B-FP8 稳定 7,232 tok/s，规避驱动 ~1,900 张计算图上限导致的吞吐暴跌",
-            "MoE 激活 + FP8 量化融合 28×，残差 RMSNorm + FP8 量化 ~4×",
-            "KV Cache 卸载 35–56 GB/s，vLLM 16K 前缀召回 4.19×",
+            "8 卡 Qwen3-30B-A3B-FP8：BS=64 达 2,750.2 out tok/s，BS=128 达 3,184.5 out / 19,284 total tok/s，消除 ~1,900 图上限抖动",
+            "MoE 激活 + FP8 量化融合 28.1×，全系 BF16 FP8 Post-Grad DeepGEMM 融合 1.77×–2.27×",
+            "KV Cache 卸载 46.8–52.2 GB/s；16K–64K 异步预取 6.53×–23.20×，真机 OffloadingConnector 稳态 3.0×",
             "SGLang HiCache 修复 + Mooncake MUSA 5.2 IPC 适配",
             "MUSA VMM sleep mode：释放 ~98 GiB，亚秒级唤醒，零计算图重录",
             "s5000-opt doctor / profile 一键体检与慢算子定位"
@@ -75,6 +75,14 @@
           ]
         },
         {
+          "name": "sglang",
+          "repo": "https://github.com/sgl-project/sglang",
+          "summary": "SGLang 上游推理引擎（含 MUSA 后端支持），提供 RadixAttention 前缀缓存与 HiCache 分层卸载。",
+          "scope": [
+            "推理服务"
+          ]
+        },
+        {
           "name": "mate",
           "repo": "https://github.com/MooreThreads/mate",
           "summary": "MUSA AI Tensor Engine：面向 S5000 的 Attention / GEMM 算子库，兼容 flash_attn_3、flash_mla、deep-gemm、flashinfer 等接口。",
@@ -89,6 +97,14 @@
           "summary": "MUSA 版 CUTLASS：线性代数模板库，写自定义 GEMM 类算子的基础。",
           "scope": [
             "算子模板"
+          ]
+        },
+        {
+          "name": "triton_musa",
+          "repo": "https://github.com/MooreThreads/triton_musa",
+          "summary": "Triton 编译器与语言的官方 MUSA 后端，把 Python 编写的 Triton 内核编译到摩尔线程 GPU。",
+          "scope": [
+            "内核 DSL"
           ]
         },
         {
