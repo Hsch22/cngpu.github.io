@@ -70,5 +70,22 @@
         '<span class="ind-go">' + esc(p.linkLabel || "主页") + " ↗</span>" +
       "</a>";
     }).join("");
+
+    var spEl = document.getElementById("sponsor-grid");
+    if (spEl) {
+      spEl.innerHTML = (data.sponsors || []).map(function (s) {
+        return '<a class="sponsor-card" href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener">' +
+          '<div class="sponsor-logo-wrap">' + avatarHtml(s, "lg sponsor-logo") + "</div>" +
+          '<div class="sponsor-body">' +
+            '<div class="sponsor-top">' +
+              '<span class="sponsor-name">' + esc(s.name) + "</span>" +
+              (s.tagline ? '<span class="sponsor-tag">' + esc(s.tagline) + "</span>" : "") +
+            "</div>" +
+            '<p class="sponsor-sum">' + esc(s.summary) + "</p>" +
+          "</div>" +
+          '<span class="ind-go">' + esc(s.linkLabel || "官网") + " ↗</span>" +
+        "</a>";
+      }).join("");
+    }
   }
 })();

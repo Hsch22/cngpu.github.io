@@ -100,5 +100,15 @@
       "linkLabel": "小红书",
       "initials": "YX"
     }
+  ],
+  "sponsors": [
+    {
+      "name": "COCO Matrix",
+      "tagline": "算力与社区赞助",
+      "summary": "Robots for all, shaped by all — 感谢 COCO Matrix 对国产卡开源 Infra 社区的支持。",
+      "url": "https://www.ccmtrx.com/",
+      "avatar": "https://www.ccmtrx.com/media/brand/coco-matrix-icon-white.7515d9eb.png",
+      "linkLabel": "访问官网"
+    }
   ]
 }
