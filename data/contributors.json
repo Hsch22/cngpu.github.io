@@ -7,7 +7,11 @@
       "url": "https://ravenembodied-blog.chengpy23.workers.dev/",
       "linkLabel": "个人博客",
       "avatar": "https://github.com/spyzss.png?size=160",
-      "tags": ["MTT S5000", "s5000-infra", "MUSA"]
+      "tags": [
+        "MTT S5000",
+        "s5000-infra",
+        "MUSA"
+      ]
     },
     {
       "name": "Yijie Xu",
@@ -16,7 +20,10 @@
       "url": "https://www.xiaohongshu.com/user/profile/5dfb55660000000001000f3c?xsec_token=YB3MhDIs76iaPwwIAxPkDCwf-1E1kI_oBJzDltK09wqS8=&xsec_source=app_share&xhsshare=CopyLink&shareRedId=N0pIQjg6Oj82NzUyOTgwNjY0OTc0SzlM&apptime=1767430775&share_id=b650ac12524848eb86f79f513e77152f",
       "linkLabel": "小红书主页",
       "initials": "YX",
-      "tags": ["社区组织", "生态共建"]
+      "tags": [
+        "社区组织",
+        "生态共建"
+      ]
     }
   ],
   "organizations": [
@@ -26,7 +33,11 @@
       "summary": "开源昇腾 950 生产级推理引擎 DeepInfer，以及 FlashMLA、DeepGEMM-Ascend、TileKernels、DeepSelect 等核心算子库。",
       "url": "https://www.deepseek.com/",
       "avatar": "https://github.com/deepseek-ai.png?size=128",
-      "tags": ["Ascend 950", "DeepInfer", "FlashMLA"]
+      "tags": [
+        "Ascend 950",
+        "DeepInfer",
+        "FlashMLA"
+      ]
     },
     {
       "name": "vLLM",
@@ -34,7 +45,10 @@
       "summary": "维护 vllm-ascend 与 vllm-sail 硬件插件，让昇腾与平头哥真武 PPU 接入标准 vLLM 推理接口。",
       "url": "https://vllm.ai/",
       "avatar": "https://github.com/vllm-project.png?size=128",
-      "tags": ["vllm-ascend", "vllm-sail"]
+      "tags": [
+        "vllm-ascend",
+        "vllm-sail"
+      ]
     },
     {
       "name": "Triton",
@@ -42,7 +56,10 @@
       "summary": "维护 triton-ascend 后端，让 Python 编写的 Triton 算子直接编译运行在昇腾 NPU 上。",
       "url": "https://triton-lang.org/",
       "avatar": "https://github.com/triton-lang.png?size=128",
-      "tags": ["triton-ascend", "内核编译"]
+      "tags": [
+        "triton-ascend",
+        "内核编译"
+      ]
     },
     {
       "name": "TileLang",
@@ -50,7 +67,10 @@
       "summary": "TileAI 团队推出的高性能内核编程语言，通过 tilelang-ascend 支持昇腾 910B / 910C / 950。",
       "url": "https://tilelang.com/",
       "avatar": "https://github.com/tile-ai.png?size=128",
-      "tags": ["tilelang-ascend", "DSL"]
+      "tags": [
+        "tilelang-ascend",
+        "DSL"
+      ]
     },
     {
       "name": "LMCache",
@@ -58,7 +78,10 @@
       "summary": "通过 LMCache-Ascend 将跨请求 KV Cache 卸载与共享能力带到昇腾平台。",
       "url": "https://lmcache.ai/",
       "avatar": "https://github.com/LMCache.png?size=128",
-      "tags": ["LMCache-Ascend", "KV Cache"]
+      "tags": [
+        "LMCache-Ascend",
+        "KV Cache"
+      ]
     },
     {
       "name": "摩尔线程 Moore Threads",
@@ -66,7 +89,10 @@
       "summary": "开源 torch_musa、torchada、vllm-musa、mate、mutlass、MT-DeepEP 等 MUSA 生态基础组件。",
       "url": "https://www.mthreads.com/",
       "avatar": "https://github.com/MooreThreads.png?size=128",
-      "tags": ["MUSA", "MTT S5000"]
+      "tags": [
+        "MUSA",
+        "MTT S5000"
+      ]
     },
     {
       "name": "华为昇腾 Ascend",
@@ -74,7 +100,10 @@
       "summary": "提供 CANN 软件栈、PyTorch 昇腾后端与上游算子/框架支持。",
       "url": "https://www.hiascend.com/",
       "avatar": "https://github.com/Ascend.png?size=128",
-      "tags": ["CANN", "Ascend"]
+      "tags": [
+        "CANN",
+        "Ascend"
+      ]
     },
     {
       "name": "平头哥 T-Head",
@@ -82,7 +111,10 @@
       "summary": "开源真武 PPU 的 SAIL 全栈软件生态，包括 pytorch-for-sail、sailify、actlize、pccl 等。",
       "url": "https://www.t-head.cn/",
       "avatar": "https://github.com/t-head.png?size=128",
-      "tags": ["SAIL", "真武 PPU"]
+      "tags": [
+        "SAIL",
+        "真武 PPU"
+      ]
     }
   ],
   "individuals": [
@@ -99,6 +131,13 @@
       "url": "https://www.xiaohongshu.com/user/profile/5dfb55660000000001000f3c?xsec_token=YB3MhDIs76iaPwwIAxPkDCwf-1E1kI_oBJzDltK09wqS8=&xsec_source=app_share&xhsshare=CopyLink&shareRedId=N0pIQjg6Oj82NzUyOTgwNjY0OTc0SzlM&apptime=1767430775&share_id=b650ac12524848eb86f79f513e77152f",
       "linkLabel": "小红书",
       "initials": "YX"
+    },
+    {
+      "name": "lx6800",
+      "role": "MTT S4000 · s4000-infra",
+      "url": "https://github.com/lx6800",
+      "linkLabel": "GitHub",
+      "avatar": "https://github.com/lx6800.png?size=128"
     }
   ],
   "sponsors": [
