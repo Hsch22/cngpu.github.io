@@ -12,11 +12,12 @@
           "name": "s5000-infra",
           "repo": "https://github.com/cngpu/s5000-infra",
           "maintainers": [
-            "spyzss"
+            "spyzss",
+            "JoeyXuquant11"
           ],
           "status": "verified",
-          "verifiedAt": "2026-12-05",
-          "summary": "MTT S5000 的大模型推理 / RL / 训练全栈 infra：补齐缺失的 mp_31 FP8 融合算子，让 vLLM、SGLang 开箱即用，并提供上手体检与性能诊断工具。",
+          "verifiedAt": "2026-12-06",
+          "summary": "MTT S5000 的大模型推理 / RL / 训练全栈 infra：涵盖 vLLM/SGLang 推理加速、KV/IPC/VMM、纯 C++/LLVM IR BF16 与 Blockwise FP8 GEMM、FA256 反向及块稀疏注意力算子。",
           "scope": [
             "推理加速",
             "融合算子",
@@ -24,14 +25,19 @@
             "专家并行",
             "RL",
             "训练算子",
-            "诊断工具"
+            "诊断工具",
+            "GEMM",
+            "FlashAttention",
+            "稀疏注意力"
           ],
           "frameworks": [
             "vLLM",
             "SGLang",
             "Mooncake",
             "MT-DeepEP",
-            "VeOmni"
+            "VeOmni",
+            "PyTorch (torch_musa)",
+            "MATE"
           ],
           "highlights": [
             "8 卡 Qwen3-30B-A3B-FP8：BS=64 达 2,750.2 out tok/s，BS=128 达 3,184.5 out / 19,284 total tok/s，消除 ~1,900 图上限抖动",
@@ -39,7 +45,9 @@
             "KV Cache 卸载 46.8–52.2 GB/s；16K–64K 异步预取 6.53×–23.20×，真机 OffloadingConnector 稳态 3.0×",
             "SGLang HiCache 修复 + Mooncake MUSA 5.2 IPC 适配",
             "MUSA VMM sleep mode：释放 ~98 GiB，亚秒级唤醒，零计算图重录",
-            "s5000-opt doctor / profile 一键体检与慢算子定位"
+            "s5000-opt doctor / profile 一键体检与慢算子定位",
+            "纯 C++/LLVM IR GEMM（零 muBLAS/mubin，全核 0B spill）：BF16 GEMM 25 标准 shape 达官方汇编 97.99%（17 极端 shape 104.18%）；Blockwise FP8 Mode A 715–733 TF，Mode B Wgrad 达官方 .mubin 119.2%–124.6%",
+            "纯 MUSA C++ 注意力算子：head_dim=256 FA 反向达 289.1 TF（较 mate +74.9%，含逐比特确定性双核）；Block-Sparse Attention (128,64) 融合反向达 330.7 TF（零 TileLang/MATE 依赖）"
           ],
           "links": [
             {
