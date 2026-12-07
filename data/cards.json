@@ -81,12 +81,13 @@
             "Viser"
           ],
           "highlights": [
-            "原生 warp-musa 后端 + 零修改 mujoco_warp 3.10：30 步冷缓存物理精度相对 CPU MuJoCo 达 5.15e-9（Cartpole）至 6.66e-6（16 并行 Unitree G1）",
+            "原生 warp-musa + 零修改 mujoco_warp 3.10：刚体冷缓存误差 5.15e-9（Cartpole）至 6.66e-6（16× G1）；补丁 0006 根治未修改 YAM ccd_kernel Error 700（冷编译 15.1×）并打通软体 collision_flex（1.65e-6）",
+            "原生 mp_31 零 Spill 转置 SMEM-BVH2 视觉（priv=0 B，受 cycles_musa 启发）：Unitree G1 35 网格 64×64 达 118,896 FPS（较初版 Warp 25.6×）、Cartpole 786,502 FPS、LiDAR 1.06M scans/s，零拷贝同流竞争差 0.0",
+            "可选 cycles_musa 照片级 PBR Replicator 桥接：Unitree G1 GPU vs CPU PSNR 77.78 dB、IndexOB 99.9996%、深度 1.0 μm，单卡 N=4 并发 2.645 FPS（仅占 5.83% 显存）",
             "8 卡 MTT S5000 MCCL 分布式 PPO：4,096 并行 Unitree G1 达 8,377.5 env / 33,510 phys FPS（92.3% 扩展效率），Cartpole 达 44,031 env / 220,154 phys FPS",
             "关闭 Warp MUSA Mempool（enable_mempools_at_init=False）根治长训内存增长，并使 4 卡 Unitree G1 吞吐再提 +39.5% 至 5,955.4 env FPS",
-            "纯 MUSA Compute 零 EGL 批量视觉与 LiDAR（MusaBatchCamera）：100.000% CPU mj_ray Geom-ID 匹配、9.56e-6 m 深度误差，256 env 达 4,631–47,991 FPS",
             "四形态真实 RL 训练闭环：Unitree Go1 2 卡前向小跑 vx=+0.77 m/s（0 跌倒）、Cartpole Swingup 127.5×、YAM 机械臂 2.01×、G1 4 卡 250/250 零跌倒站立",
-            "提供 8.52 MiB 零编译预构建 warp-musa wheel 与无头远程浏览器 Viser 3D 查看器，一键隔离 venv 上手"
+            "提供 8.96 MiB 零编译预构建 warp-musa wheel 与无头远程浏览器 Viser 3D 查看器，一键隔离 venv 上手"
           ],
           "links": [
             {
@@ -384,7 +385,14 @@
         }
       ]
     },
-    { "id": "mtt-s80", "vendor": "摩尔线程", "vendorEn": "Moore Threads", "model": "MTT S80", "arch": "MUSA · 消费级", "projects": []},
+    {
+      "id": "mtt-s80",
+      "vendor": "摩尔线程",
+      "vendorEn": "Moore Threads",
+      "model": "MTT S80",
+      "arch": "MUSA · 消费级",
+      "projects": []
+    },
     {
       "id": "ascend-910b",
       "vendor": "华为昇腾",
@@ -780,19 +788,110 @@
         }
       ]
     },
-    { "id": "mlu590", "vendor": "寒武纪", "vendorEn": "Cambricon", "model": "MLU590", "arch": "Neuware · MLUarch", "projects": []},
-    { "id": "mlu370", "vendor": "寒武纪", "vendorEn": "Cambricon", "model": "MLU370", "arch": "Neuware · MLUarch03", "projects": []},
-    { "id": "dcu-k100", "vendor": "海光", "vendorEn": "Hygon", "model": "DCU K100", "arch": "DTK · 类 ROCm", "projects": []},
-    { "id": "dcu-z100", "vendor": "海光", "vendorEn": "Hygon", "model": "DCU Z100", "arch": "DTK · 类 ROCm", "projects": []},
-    { "id": "metax-c500", "vendor": "沐曦", "vendorEn": "MetaX", "model": "曦云 C500", "arch": "MXMACA", "projects": []},
-    { "id": "metax-n260", "vendor": "沐曦", "vendorEn": "MetaX", "model": "曦思 N260", "arch": "MXMACA · 推理卡", "projects": []},
-    { "id": "biren-br100", "vendor": "壁仞", "vendorEn": "Biren", "model": "BR100", "arch": "BIRENSUPA", "projects": []},
-    { "id": "iluvatar-bi150", "vendor": "天数智芯", "vendorEn": "Iluvatar CoreX", "model": "天垓 150", "arch": "CoreX SDK", "projects": []},
-    { "id": "iluvatar-mr100", "vendor": "天数智芯", "vendorEn": "Iluvatar CoreX", "model": "智铠 100", "arch": "CoreX SDK · 推理卡", "projects": []},
-    { "id": "enflame-t20", "vendor": "燧原", "vendorEn": "Enflame", "model": "云燧 T20", "arch": "TopsRider · GCU", "projects": []},
-    { "id": "enflame-i20", "vendor": "燧原", "vendorEn": "Enflame", "model": "云燧 i20", "arch": "TopsRider · 推理卡", "projects": []},
-    { "id": "kunlunxin-p800", "vendor": "昆仑芯", "vendorEn": "Kunlunxin", "model": "P800", "arch": "XPU-P", "projects": []},
-    { "id": "kunlunxin-r200", "vendor": "昆仑芯", "vendorEn": "Kunlunxin", "model": "R200", "arch": "XPU-R", "projects": []},
+    {
+      "id": "mlu590",
+      "vendor": "寒武纪",
+      "vendorEn": "Cambricon",
+      "model": "MLU590",
+      "arch": "Neuware · MLUarch",
+      "projects": []
+    },
+    {
+      "id": "mlu370",
+      "vendor": "寒武纪",
+      "vendorEn": "Cambricon",
+      "model": "MLU370",
+      "arch": "Neuware · MLUarch03",
+      "projects": []
+    },
+    {
+      "id": "dcu-k100",
+      "vendor": "海光",
+      "vendorEn": "Hygon",
+      "model": "DCU K100",
+      "arch": "DTK · 类 ROCm",
+      "projects": []
+    },
+    {
+      "id": "dcu-z100",
+      "vendor": "海光",
+      "vendorEn": "Hygon",
+      "model": "DCU Z100",
+      "arch": "DTK · 类 ROCm",
+      "projects": []
+    },
+    {
+      "id": "metax-c500",
+      "vendor": "沐曦",
+      "vendorEn": "MetaX",
+      "model": "曦云 C500",
+      "arch": "MXMACA",
+      "projects": []
+    },
+    {
+      "id": "metax-n260",
+      "vendor": "沐曦",
+      "vendorEn": "MetaX",
+      "model": "曦思 N260",
+      "arch": "MXMACA · 推理卡",
+      "projects": []
+    },
+    {
+      "id": "biren-br100",
+      "vendor": "壁仞",
+      "vendorEn": "Biren",
+      "model": "BR100",
+      "arch": "BIRENSUPA",
+      "projects": []
+    },
+    {
+      "id": "iluvatar-bi150",
+      "vendor": "天数智芯",
+      "vendorEn": "Iluvatar CoreX",
+      "model": "天垓 150",
+      "arch": "CoreX SDK",
+      "projects": []
+    },
+    {
+      "id": "iluvatar-mr100",
+      "vendor": "天数智芯",
+      "vendorEn": "Iluvatar CoreX",
+      "model": "智铠 100",
+      "arch": "CoreX SDK · 推理卡",
+      "projects": []
+    },
+    {
+      "id": "enflame-t20",
+      "vendor": "燧原",
+      "vendorEn": "Enflame",
+      "model": "云燧 T20",
+      "arch": "TopsRider · GCU",
+      "projects": []
+    },
+    {
+      "id": "enflame-i20",
+      "vendor": "燧原",
+      "vendorEn": "Enflame",
+      "model": "云燧 i20",
+      "arch": "TopsRider · 推理卡",
+      "projects": []
+    },
+    {
+      "id": "kunlunxin-p800",
+      "vendor": "昆仑芯",
+      "vendorEn": "Kunlunxin",
+      "model": "P800",
+      "arch": "XPU-P",
+      "projects": []
+    },
+    {
+      "id": "kunlunxin-r200",
+      "vendor": "昆仑芯",
+      "vendorEn": "Kunlunxin",
+      "model": "R200",
+      "arch": "XPU-R",
+      "projects": []
+    },
     {
       "id": "thead-zhenwu-810e",
       "vendor": "平头哥",
@@ -800,6 +899,35 @@
       "model": "真武 810E",
       "arch": "SAIL · ppu_10 · 98 GB",
       "projects": [
+        {
+          "name": "zw810e-infra",
+          "repo": "https://github.com/cngpu/zw810e-infra",
+          "maintainers": [
+            "spyzss"
+          ],
+          "status": "verified",
+          "verifiedAt": "2026-12-07",
+          "summary": "面向真武 810E（ppu_10）补齐官方 SAIL / Mooncake / flytiger-eco 之外的三大生态空白：LMCache PCIe Gen5 KV 分层卸载引擎、VeOmni / WAM / VLA 多模态训练原生核、810E W4A16（AWQ/GPTQ）融合核与批次不变确定性工具。",
+          "scope": [
+            "KV Cache",
+            "训练算子",
+            "量化",
+            "确定性",
+            "诊断工具"
+          ],
+          "frameworks": [
+            "LMCache",
+            "VeOmni",
+            "vLLM",
+            "PyTorch"
+          ],
+          "highlights": [
+            "LMCache 32 层 Paged KV 卸载达 24.2–26.1 GB/s（8 KB 较朴素 Python 快 20.2×–20.6×），Mode C 16K–64K 异步预取重叠 95.8%–96.8%",
+            "VeOmni / WAM / VLA 四个原生 fwd+bwd 核（3D Vision RoPE、SwiGLU 1,865 GB/s、RMSNorm、DiT AdaLN）加速 2.31×–7.96×，12 层合成 WamDiT 峰值显存降 37.6%",
+            "补齐 810E 缺失的 AWQ/GPTQ W4A16 融合核（M=1 decode 达 1.79×–2.64× vs BF16、5.01×–6.62× vs deq+mm）",
+            "batch_invariant_mode() 将 810E Linear（0.015625）与 Attention（0.000488）批间漂移清零至 0.0，附零依赖 ppu-opt doctor CLI（299/299 真机实测）"
+          ]
+        },
         {
           "name": "vllm-sail",
           "repo": "https://github.com/vllm-project/vllm-sail",
@@ -937,6 +1065,23 @@
           "scope": [
             "上手示例"
           ]
+        },
+        {
+          "name": "Mooncake (USE_BAREX)",
+          "repo": "https://github.com/kvcache-ai/Mooncake",
+          "summary": "上游已合入 accl-barex 传输后端（#1045），阿里云文档与 flitai-io/gpuworks 均已公开 810E Mooncake + BAREX PD 分离方案。",
+          "scope": [
+            "KV Cache",
+            "PD 分离"
+          ]
+        },
+        {
+          "name": "ROLL",
+          "repo": "https://github.com/alibaba/ROLL",
+          "summary": "阿里开源 RL 框架，已合入 PPU HGGC 运行时与 SDK 2.2.0 适配（#172/#489/#518）；另有 flytiger-eco 公开 verl/slime/Miles 的 SAIL 适配。",
+          "scope": [
+            "RL"
+          ]
         }
       ]
     },
@@ -988,9 +1133,59 @@
           "scope": [
             "PyTorch 后端"
           ]
+        },
+        {
+          "name": "sail-train-recipes (verl / slime)",
+          "repo": "https://github.com/flytiger-eco/sail-train-recipes",
+          "summary": "FlyTiger 生态公开的 8× M890 共置 Megatron 训练 + SGLang rollout GRPO 配方（verl #29 / slime #22）。",
+          "scope": [
+            "RL",
+            "训练"
+          ]
+        },
+        {
+          "name": "miles-for-sail",
+          "repo": "https://github.com/flytiger-eco/miles-for-sail",
+          "summary": "Miles 强化学习框架的真武 SAIL 适配分支与上游 PR #4992。",
+          "scope": [
+            "RL"
+          ]
+        },
+        {
+          "name": "ROLL",
+          "repo": "https://github.com/alibaba/ROLL",
+          "summary": "阿里开源 RL 框架，支持真武 PPU HGGC 运行时与 SDK 2.2.0 适配。",
+          "scope": [
+            "RL"
+          ]
+        },
+        {
+          "name": "Mooncake (USE_BAREX)",
+          "repo": "https://github.com/kvcache-ai/Mooncake",
+          "summary": "上游已合入 accl-barex 传输后端（#1045），配合 vllm-sail / sglang-for-sail 支撑跨节点 PD 分离。",
+          "scope": [
+            "KV Cache",
+            "PD 分离"
+          ]
+        },
+        {
+          "name": "gpuworks (PPU PD)",
+          "repo": "https://github.com/flitai-io/gpuworks",
+          "summary": "开源多卡/跨节点 PD 分离部署配方，包含 vLLM/SGLang 在 PPU 上的 Mooncake RoCE 与同机 IPC 集成。",
+          "scope": [
+            "PD 分离",
+            "推理服务"
+          ]
         }
       ]
     },
-    { "id": "thead-hanguang800", "vendor": "平头哥", "vendorEn": "T-Head", "model": "含光 800", "arch": "NPU · 推理", "projects": []}
+    {
+      "id": "thead-hanguang800",
+      "vendor": "平头哥",
+      "vendorEn": "T-Head",
+      "model": "含光 800",
+      "arch": "NPU · 推理",
+      "projects": []
+    }
   ]
 }
