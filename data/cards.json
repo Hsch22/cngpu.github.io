@@ -55,6 +55,45 @@
               "url": "https://ravenembodied-blog.chengpy23.workers.dev/posts/dissecting-mtt-s5000"
             }
           ]
+        },
+        {
+          "name": "s5000-sim-lab",
+          "repo": "https://github.com/cngpu/s5000-sim-lab",
+          "maintainers": [
+            "spyzss"
+          ],
+          "status": "verified",
+          "verifiedAt": "2026-12-06",
+          "summary": "MTT S5000 开源 GPU 机器人仿真与具身强化学习全栈（warp-musa → mujoco_warp → mjlab）：零 EGL 批量视觉、8 卡 MCCL RL、预构建 wheel 与无头 3D 可视化。",
+          "scope": [
+            "具身仿真",
+            "GPU 物理",
+            "强化学习",
+            "批量视觉",
+            "多卡通信",
+            "3D 可视化"
+          ],
+          "frameworks": [
+            "Warp",
+            "MuJoCo Warp",
+            "MjLab",
+            "RSL-RL",
+            "Viser"
+          ],
+          "highlights": [
+            "原生 warp-musa 后端 + 零修改 mujoco_warp 3.10：30 步冷缓存物理精度相对 CPU MuJoCo 达 5.15e-9（Cartpole）至 6.66e-6（16 并行 Unitree G1）",
+            "8 卡 MTT S5000 MCCL 分布式 PPO：4,096 并行 Unitree G1 达 8,377.5 env / 33,510 phys FPS（92.3% 扩展效率），Cartpole 达 44,031 env / 220,154 phys FPS",
+            "关闭 Warp MUSA Mempool（enable_mempools_at_init=False）根治长训内存增长，并使 4 卡 Unitree G1 吞吐再提 +39.5% 至 5,955.4 env FPS",
+            "纯 MUSA Compute 零 EGL 批量视觉与 LiDAR（MusaBatchCamera）：100.000% CPU mj_ray Geom-ID 匹配、9.56e-6 m 深度误差，256 env 达 4,631–47,991 FPS",
+            "四形态真实 RL 训练闭环：Unitree Go1 2 卡前向小跑 vx=+0.77 m/s（0 跌倒）、Cartpole Swingup 127.5×、YAM 机械臂 2.01×、G1 4 卡 250/250 零跌倒站立",
+            "提供 8.52 MiB 零编译预构建 warp-musa wheel 与无头远程浏览器 Viser 3D 查看器，一键隔离 venv 上手"
+          ],
+          "links": [
+            {
+              "label": "技术长文",
+              "url": "https://ravenembodied-blog.chengpy23.workers.dev/posts/gpu-robotics-sim-mtt-s5000"
+            }
+          ]
         }
       ],
       "upstream": [
