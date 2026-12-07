@@ -63,7 +63,7 @@
             "spyzss"
           ],
           "status": "verified",
-          "verifiedAt": "2026-12-06",
+          "verifiedAt": "2026-12-07",
           "summary": "MTT S5000 开源 GPU 机器人仿真与具身强化学习全栈（warp-musa → mujoco_warp → mjlab）：零 EGL 批量视觉、8 卡 MCCL RL、预构建 wheel 与无头 3D 可视化。",
           "scope": [
             "具身仿真",
@@ -78,7 +78,8 @@
             "MuJoCo Warp",
             "MjLab",
             "RSL-RL",
-            "Viser"
+            "Viser",
+            "Blender Cycles"
           ],
           "highlights": [
             "原生 warp-musa + 零修改 mujoco_warp 3.10：刚体冷缓存误差 5.15e-9（Cartpole）至 6.66e-6（16× G1）；补丁 0006 根治未修改 YAM ccd_kernel Error 700（冷编译 15.1×）并打通软体 collision_flex（1.65e-6）",
