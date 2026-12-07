@@ -82,7 +82,7 @@ python3 scripts/validate_cards.py
 { "id": "vendor-model", "vendor": "厂商", "vendorEn": "Vendor", "model": "型号", "arch": "软件栈 · 备注", "projects": [] }
 ```
 
-`id` 只用小写字母、数字和连字符，它也是卡片的分享链接：`https://cngpu.github.io/#vendor-model`。
+`id` 只用小写字母、数字和连字符，它也是卡片的分享链接：`https://cngpu.org/#vendor-model`。
 
 ## 本地预览
 

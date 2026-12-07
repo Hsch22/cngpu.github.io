@@ -3,7 +3,7 @@
 > 让每一张国产卡，都有好用的开源 Infra。
 > Chinese GPUs have the compute. What's missing is software that just works — we fix that, one card at a time.
 
-🌐 **网站 / Website：https://cngpu.github.io/**
+🌐 **网站 / Website：https://cngpu.org/**
 
 国产卡不缺算力，缺的是开箱就能用的软件生态。这个社区一张卡一张卡地补算子、修框架、写工具、做真机实测，
 把踩过的坑变成任何人都能 `pip install` 的开源代码。
