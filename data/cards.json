@@ -824,6 +824,14 @@
       "projects": []
     },
     {
+      "id": "dcu-bw1000",
+      "vendor": "海光",
+      "vendorEn": "Hygon",
+      "model": "DCU BW1000",
+      "arch": "DTK · 类 ROCm",
+      "projects": []
+    },
+    {
       "id": "dcu-k100",
       "vendor": "海光",
       "vendorEn": "Hygon",
@@ -836,6 +844,14 @@
       "vendor": "海光",
       "vendorEn": "Hygon",
       "model": "DCU Z100",
+      "arch": "DTK · 类 ROCm",
+      "projects": []
+    },
+    {
+      "id": "dcu-z100l",
+      "vendor": "海光",
+      "vendorEn": "Hygon",
+      "model": "DCU Z100L",
       "arch": "DTK · 类 ROCm",
       "projects": []
     },
