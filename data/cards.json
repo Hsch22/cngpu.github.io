@@ -1058,8 +1058,8 @@
           ],
           "links": [
             {
-              "label": "技术博客",
-              "url": "https://github.com/cngpu/zw810e-infra/blob/main/docs/blog_zw810e_infra.md"
+              "label": "技术长文",
+              "url": "https://ravenembodied-blog.chengpy23.workers.dev/posts/dissecting-zhenwu-810e"
             }
           ]
         },
